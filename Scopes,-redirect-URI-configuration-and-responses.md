@@ -112,3 +112,6 @@ An example complete response, in the form of a ruby hash, after requesting all p
     }
 }
 ```
+
+So far you have integrated signing in and managing user information with Authentiq Omniauth and the Authentiq ID app.
+You can take the extra mile and implement remote log out for your Rails application by adding a few more lines of code. Read the [next chapter](https://github.com/AuthentiqID/omniauth-authentiq/wiki/Remote-logout) of this wiki to find out how to do that.
