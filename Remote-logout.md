@@ -5,7 +5,7 @@ Authentiq Omniauth strategy provides the ability to log out remotely via the Aut
 
 To test the remote logout functionality in Rails under a development environment you need to enable rails caching for development environment
 
-#### Example with Devise and Omniauth-Authentiq ([demo](https://devise-omniauth-demo.herokuapp.com))
+### Example with Devise and Omniauth-Authentiq ([demo](https://devise-omniauth-demo.herokuapp.com))
 
 Add Authentiq configuration  and the relevant proc/lambda (to check and delete the Authentiq session when a logout request arrives) in the `config/initializers/devise.rb` file
 ```ruby
@@ -54,7 +54,7 @@ Add an action to validate the Authentiq session on the `app/controllers/applicat
 ```
 
  
-#### Example only with Omniauth-Authentiq ([demo](https://just-omniauth-demo.herokuapp.com/))
+### Example only with Omniauth-Authentiq ([demo](https://just-omniauth-demo.herokuapp.com/))
 Add Authentiq configuration  and the relevant proc/lambda (to check and delete the Authentiq session when a logout request arrives) in the `config/initializers/omniauth.rb` file.
 ```ruby
   provider :authentiq, ENV["AUTHENTIQ_APP_ID"], ENV["AUTHENTIQ_APP_SECRET"],
