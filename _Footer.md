@@ -1,0 +1,1 @@
+Official Authentiq OmniAuth strategy wiki
