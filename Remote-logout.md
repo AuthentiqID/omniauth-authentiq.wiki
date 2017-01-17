@@ -1,11 +1,13 @@
-So far, your users are able to log in to your Rails application by using the Authentiq ID application on their mobile phone. So after logging in and finishing their work, naturally they would want to log out of your application, so that they can be and feel secure. Continue reading below to find out how to do this.
+So far, your users are able to log in to your Rails application by using the Authentiq ID application on their mobile phone. So after logging in and finishing their work, naturally they would want to log out of your application, so that they can be and feel secure. This can be done via the log out link in your Rails application or via the Authentiq ID mobile app.
+
+Continue reading below to find out how to do this.
 
 ## Remote Logout (Backchannel-logout)
 Authentiq Omniauth strategy provides the ability to log out remotely via the Authentiq ID app by providing a proc/lambda for the `enable_remote_sign_out` option.
 
 To test the remote logout functionality in Rails under a development environment you need to enable rails caching for development environment
 
-### Example with Devise and Omniauth-Authentiq ([demo](https://devise-omniauth-demo.herokuapp.com))
+### Example with Devise and Omniauth-Authentiq
 
 Add Authentiq configuration  and the relevant proc/lambda (to check and delete the Authentiq session when a logout request arrives) in the `config/initializers/devise.rb` file
 ```ruby
@@ -54,7 +56,7 @@ Add an action to validate the Authentiq session on the `app/controllers/applicat
 ```
 
  
-### Example only with Omniauth-Authentiq ([demo](https://just-omniauth-demo.herokuapp.com/))
+### Example only with Omniauth-Authentiq
 Add Authentiq configuration  and the relevant proc/lambda (to check and delete the Authentiq session when a logout request arrives) in the `config/initializers/omniauth.rb` file.
 ```ruby
   provider :authentiq, ENV["AUTHENTIQ_APP_ID"], ENV["AUTHENTIQ_APP_SECRET"],
