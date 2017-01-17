@@ -1,4 +1,4 @@
-Up to now, you should be able to login to your Rails application by using the Authentiq ID application on your mobile phone. So after logging in and finishing your work, naturally you would want to log out of the app, so that you can be secure. Read up to find out how to do this.
+So far, your users are able to log in to your Rails application by using the Authentiq ID application on their mobile phone. So after logging in and finishing their work, naturally they would want to log out of your application, so that they can be and feel secure. Continue reading below to find out how to do this.
 
 ## Remote Logout (Backchannel-logout)
 Authentiq Omniauth strategy provides the ability to log out remotely via the Authentiq ID app by providing a proc/lambda for the `enable_remote_sign_out` option.
