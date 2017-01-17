@@ -1,4 +1,4 @@
-# Scopes and redirect uri configuration
+# Scopes
 
 Authentiq adds the capability to request personal information like name, email, phone number, and address from the Authentiq ID app ([iOS](https://itunes.apple.com/us/app/authentiq-id/id964932341),  [Android](https://play.google.com/store/apps/details?id=com.authentiq.authentiqid)).
 During authentication, and only after the user consents, this information will be shared by the Authentiq ID app.
