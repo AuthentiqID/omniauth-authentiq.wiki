@@ -16,8 +16,8 @@ config.omniauth :authentiq, ENV["AUTHENTIQ_APP_ID"], ENV["AUTHENTIQ_APP_SECRET"]
                         false
                       end
                     end
-                  )
-                },
+                  ),
                 issuer: 'https://connect.onpremisedomain.com/'
+                }
 ```
 
