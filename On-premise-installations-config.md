@@ -1,5 +1,5 @@
 ## Issuer paramater for Backchannel Logout
-When working on an promise installation of Authentiq (e.g. for a local authentication service), an additional parameter for `issuer` will need to be declared in the OmniAuth initializer.
+When working on an promise installation of Authentiq (e.g. for a local authentication service), an additional parameter for `issuer` will need to be declared in the [Omniauth initializer](https://github.com/omniauth/omniauth/wiki).
 
 For example
 
