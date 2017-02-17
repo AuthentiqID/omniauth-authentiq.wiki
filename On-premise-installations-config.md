@@ -1,4 +1,4 @@
-## Configuration for 
+## Configuration for 'on premise' installations
 When working on an 'on premise' installation of Authentiq (e.g. for a local authentication service), you will need to override the gem's client_options by adding the full urls for `site`, `token` and `authorize` params in the [Omniauth initializer](https://github.com/omniauth/omniauth/wiki).
 
 For example
