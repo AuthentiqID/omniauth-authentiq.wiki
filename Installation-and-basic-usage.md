@@ -5,7 +5,7 @@ If you are familiar with OmniAuth gems, all you need to do is install and declar
 Add this line to your application's Gemfile
 
 ```ruby
-gem 'omniauth-authentiq'
+gem 'omniauth-authentiq', '~> 0.2.5'
 ```
 
 Then bundle:
@@ -17,8 +17,7 @@ Then bundle:
 ```ruby
 use OmniAuth::Builder do
   provider :authentiq, ENV['AUTHENTIQ_KEY'], ENV['AUTHENTIQ_SECRET'],
-           scope: 'aq:name email~rs aq:push',
-           enable_remote_sign_out: false
+           scope: 'aq:name email~rs aq:push'
 end
 ```
 
