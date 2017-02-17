@@ -3,7 +3,7 @@ So far, your users are able to log in to your Rails application by using the Aut
 Continue reading below to find out how to do this.
 
 ## Remote Logout (Backchannel-logout)
-Authentiq Omniauth strategy provides the ability to log out remotely via the Authentiq ID app by providing a proc/lambda for the `enable_remote_sign_out` option.
+Authentiq Omniauth strategy provides the ability to log out remotely via the Authentiq ID app by providing a proc/lambda for the `remote_sign_out_handler` option.
 
 To test the remote logout functionality in Rails under a development environment you need to enable rails caching for development environment
 
@@ -14,7 +14,7 @@ Add Authentiq configuration  and the relevant proc/lambda (to check and delete t
 config.omniauth :authentiq, ENV["AUTHENTIQ_APP_ID"], ENV["AUTHENTIQ_APP_SECRET"], 
                 {
                 scope: 'aq:name email~rs address phone aq:push',
-                enable_remote_sign_out: (
+                remote_sign_out_handler: (
                     lambda do |request|
                       if Rails.cache.read("application_name:#{:authentiq}:#{request.params['sid']}").present?
                         Rails.cache.delete("application_name:#{:authentiq}:#{request.params['sid']}")
@@ -30,8 +30,8 @@ Add a check to save the session in the `authentiq` function that should exist in
 ```ruby
     if params['sid']
       Rails.cache.write("application_name:#{:authentiq}:#{params['sid']}", params['sid'], expires_in: 28800)
-      session[:authentiq_tickets] ||= {}
-      session[:authentiq_tickets][:authentiq] = params['sid']
+      session[:authentiq_sessions] ||= {}
+      session[:authentiq_sessions][:authentiq] = params['sid']
     end
 ```
 
@@ -41,14 +41,14 @@ Add an action to validate the Authentiq session on the `app/controllers/applicat
   protect_from_forgery with: :exception
 
   def validate_authentiq_session!
-    return unless signed_in? && session[:authentiq_tickets]
+    return unless signed_in? && session[:authentiq_sessions]
 
-    valid = session[:authentiq_tickets].all? do |provider, session|
+    valid = session[:authentiq_sessions].all? do |provider, session|
       Rails.cache.read("application_name:#{provider}:#{session}").present?
     end
 
     unless valid
-      session[:authentiq_tickets] = nil
+      session[:authentiq_sessions] = nil
       sign_out current_user
       redirect_to new_user_session_path
     end
@@ -62,7 +62,7 @@ Add Authentiq configuration  and the relevant proc/lambda (to check and delete t
   provider :authentiq, ENV["AUTHENTIQ_APP_ID"], ENV["AUTHENTIQ_APP_SECRET"],
            {
               scope: 'aq:name email~rs aq:push phone address',
-              enable_remote_sign_out: (
+              remote_sign_out_handler: (
                 lambda do |request|
                   if Rails.cache.read("application_name:#{:authentiq}:#{request.params['sid']}").present?
                     Rails.cache.delete("application_name:#{:authentiq}:#{request.params['sid']}")
@@ -79,8 +79,8 @@ Add a check to save the session in the function that creates the session in the 
 ```ruby
     if params['sid']
       Rails.cache.write("application_name:#{:authentiq}:#{params['sid']}", params['sid'], expires_in: 28800)
-      session[:authentiq_tickets] ||= {}
-      session[:authentiq_tickets][:authentiq] = params['sid']
+      session[:authentiq_sessions] ||= {}
+      session[:authentiq_sessions][:authentiq] = params['sid']
     end
 ```
 Add an action to validate the Authentiq session on the `app/controllers/application_controller.rb` file
@@ -89,14 +89,14 @@ Add an action to validate the Authentiq session on the `app/controllers/applicat
   protect_from_forgery with: :exception
 
   def validate_authentiq_session!
-    return unless current_user && session[:service_tickets]
+    return unless current_user && session[:authentiq_sessions]
 
-    valid = session[:service_tickets].all? do |provider, ticket|
+    valid = session[:authentiq_sessions].all? do |provider, ticket|
       Rails.cache.read("omnivise:#{provider}:#{ticket}").present?
     end
 
     unless valid
-      session[:service_tickets] = nil
+      session[:authentiq_sessions] = nil
       reset_session
       redirect_to root_path
     end
