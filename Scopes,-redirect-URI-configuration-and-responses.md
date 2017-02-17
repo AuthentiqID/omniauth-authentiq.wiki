@@ -10,8 +10,7 @@ Example:
 ```ruby
 use OmniAuth::Builder do
   provider :authentiq, ENV['AUTHENTIQ_KEY'], ENV['AUTHENTIQ_SECRET'], 
-           scope: 'aq:name email~rs aq:push phone address',
-           enable_remote_sign_out: false
+           scope: 'aq:name email~rs aq:push phone address'
 end
 ```
 
