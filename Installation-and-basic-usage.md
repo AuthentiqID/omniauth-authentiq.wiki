@@ -5,7 +5,7 @@ If you are familiar with OmniAuth gems, all you need to do is install and declar
 Add this line to your application's Gemfile
 
 ```ruby
-gem 'omniauth-authentiq', '~> 0.2.5'
+gem 'omniauth-authentiq', '~> 0.3.0'
 ```
 
 Then bundle:
