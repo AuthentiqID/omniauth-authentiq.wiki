@@ -23,4 +23,4 @@ end
 
 This should get you up and running quickly.
 
-However if you want more information, you can continue reading to the [next chapter](https://github.com/AuthentiqID/omniauth-authentiq/wiki/Scopes,-redirect-URI-configuration-and-responses) about available scopes, redirect URI configuration and response examples.
+However if you want more information, you can continue reading to the [next chapter](https://github.com/AuthentiqID/omniauth-authentiq/wiki/Scopes,-callback-url-configuration-and-responses) about available scopes, callback url configuration and response examples.
