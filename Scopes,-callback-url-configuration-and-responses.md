@@ -4,7 +4,7 @@ Authentiq adds the capability to request personal information like name, email, 
 During authentication, and only after the user consents, this information will be shared by the Authentiq ID app.
 
 Requesting specific information or "scopes" is done by modifying the `scope` parameter in the basic usage example above.
-Depending on your implementation, you may also need to provide the `redirect_uri` parameter. 
+Depending on your implementation, you may also need to provide the `callback_url` parameter. 
 
 Example:
 ```ruby
